@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU Dual-Use Export Control Policy Guide (2026/2288)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f5;
+      --border: #dfe4ea;
+      --border-strong: #c6cfd8;
+      --text: #1b242c;
+      --text-muted: #52606d;
+      --text-subtle: #6b7b8c;
+      --accent: #28596b;
+      --accent-hover: #1e4554;
+      --accent-soft: #e6eff2;
+      --accent-border: #bfd3da;
+      --warn-bg: #fbf6ec;
+      --warn-border: #e6d3ad;
+      --warn-text: #7a520b;
+      --mark-bg: #fdefb3;
+      --mark-text: #1b242c;
+      --radius: 8px;
+      --radius-sm: 5px;
+      --shadow-sm: 0 1px 2px rgba(27, 36, 44, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Search Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 320px;
+      min-width: 220px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 76px 9px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-subtle);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 4px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+    .btn {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: var(--accent-border); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .chips-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--accent-border); color: var(--accent); }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .chip-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 4px;
+      flex: 0 0 1px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Policy Header */
+    .policy-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .header-summary {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      max-width: 78ch;
+      font-size: 15px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-item dt {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      margin-bottom: 2px;
+    }
+    .meta-item dd {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .meta-missing { color: var(--warn-text); font-weight: 500; font-style: italic; }
+
+    /* Search Status & Empty State */
+    .search-status {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .search-status.visible { display: flex; }
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .empty-state.visible { display: block; }
+    .empty-state h3 { margin: 0 0 6px; color: var(--text); font-size: 16px; }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 32px 0 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .section-sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-subtle);
+    }
+
+    /* Jump Index */
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .index-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .index-card h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .index-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .index-list li {
+      margin-bottom: 4px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .index-list a {
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      gap: 8px;
+    }
+    .index-list a:hover { color: var(--accent); text-decoration: underline; }
+    .idx-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-subtle);
+      flex: 0 0 74px;
+    }
+
+    /* Diagram Card */
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+    .diagram-caption {
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      margin-top: 8px;
+    }
+
+    /* Policy Modules (Progressive Disclosure) */
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 124px;
+      transition: border-color 0.15s;
+    }
+    .module-card[open] { border-color: var(--accent-border); }
+    .module-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .module-summary::-webkit-details-marker { display: none; }
+    .module-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .module-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .clause-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+    .module-title {
+      font-size: 15.5px;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .domain-badge {
+      font-size: 11px;
+      color: var(--text-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 7px;
+      background: var(--surface-alt);
+    }
+    .anchor-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 2px 6px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .anchor-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .module-oneline {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .match-snippet {
+      display: none;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 6px 10px;
+      border-radius: 0 4px 4px 0;
+      margin-top: 2px;
+    }
+    .match-snippet.visible { display: block; }
+    mark {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .module-body {
+      padding: 4px 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .anatomy-block h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .anatomy-block p, .anatomy-block li {
+      font-size: 14px;
+      color: var(--text);
+      margin: 0 0 5px;
+    }
+    .anatomy-block ul, .anatomy-block ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .formula-box {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin: 6px 0;
+      overflow-x: auto;
+    }
+    .worked-box {
+      background: #f8fafb;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .trap-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .trap-box h4 { color: var(--warn-text); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 640px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      background: var(--surface-alt);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--font-mono); font-size: 12.5px; }
+
+    /* Scenario Checks */
+    .scenario-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      padding: 0;
+    }
+    .scenario-card summary {
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+    }
+    .scenario-card summary::-webkit-details-marker { display: none; }
+    .scenario-ruling {
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+
+    /* Governance Panel */
+    .gov-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      font-size: 13.5px;
+    }
+    .gov-panel li { margin-bottom: 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: #fff;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; }
+
+    @media print {
+      .topbar, .anchor-btn, .btn, .chips-row, .toast { display: none !important; }
+      body { background: #fff; font-size: 11pt; }
+      .container { max-width: 100%; padding: 0; }
+      .module-card { break-inside: avoid; box-shadow: none; }
+      .module-card .module-body { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="search-row">
+        <span class="brand">EU DUAL-USE · 2026</span>
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search clause ID, item, CAS, threshold, acronym, or plain-English term…" aria-label="Search policy guide" />
+          <span class="kbd-hint">/ · Esc</span>
+        </div>
+        <button id="clearBtn" class="btn" type="button">Clear</button>
+        <button id="toggleAllBtn" class="btn" type="button">Expand all</button>
+        <a href="#governance" class="btn">Governance notes</a>
+      </div>
+      <div class="chips-row" id="chipBar" aria-label="Quick filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="Governance">Governance</button>
+        <button class="chip" data-filter="Notes & Exemptions">Notes &amp; Exemptions</button>
+        <button class="chip" data-filter="Cat 0 · Nuclear">Cat 0 · Nuclear</button>
+        <button class="chip" data-filter="Cat 1 · Materials">Cat 1 · Materials</button>
+        <button class="chip" data-filter="Cat 2 · Processing">Cat 2 · Processing</button>
+        <button class="chip" data-filter="Cat 3 · Electronics">Cat 3 · Electronics</button>
+        <span class="chip-sep" aria-hidden="true"></span>
+        <button class="chip" data-filter="tag:Approvals">Approvals</button>
+        <button class="chip" data-filter="tag:Thresholds">Thresholds</button>
+        <button class="chip" data-filter="tag:Exemptions">Exemptions</button>
+        <button class="chip" data-filter="tag:Escalations">Escalations</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Policy Header -->
+    <section class="policy-header" id="top">
+      <div class="eyebrow">Internal Compliance Reference · Operational Guide</div>
+      <h1>EU Dual-Use Export Control List (2026 Update)</h1>
+      <p class="header-summary">
+        Operational reference to Commission Delegated Regulation (EU) 2026/2288, which replaces Annex I to Regulation (EU) 2021/821 with the updated common EU list of dual-use items, software, and technology subject to export, brokering, technical assistance, transit, and transfer controls.
+      </p>
+      <dl class="meta-grid">
+        <div class="meta-item">
+          <dt>Source Instrument</dt>
+          <dd>Reg. (EU) 2026/2288 (OJ L, 19.11.2026)</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Internal Policy Owner</dt>
+          <dd class="meta-missing">Not stated in source</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Version / Base Law</dt>
+          <dd>2026 Annex I (amends Reg. 2021/821)</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Adopted / Published</dt>
+          <dd>14 Sep 2026 / 19 Nov 2026</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Effective Date</dt>
+          <dd>20 Nov 2026 (day after publication)</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Next Review Date</dt>
+          <dd class="meta-missing">Not stated in source</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div id="searchStatus" class="search-status" role="status" aria-live="polite">
+      <span id="searchStatusText"></span>
+      <span>Press <strong>Enter</strong> to jump to top match · <strong>Esc</strong> to clear</span>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <h3>No matching policy modules</h3>
+      <p>Try a broader term such as <code>CAS</code>, <code>encryption</code>, <code>reactor</code>, <code>fermenter</code>, <code>ADC</code>, <code>EUV</code>, <code>TPP</code>, or <code>public domain</code>, or click <strong>Clear</strong> to reset filters.</p>
+    </div>
+
+    <!-- Jump Index -->
+    <h2 class="section-title">Jump Index <span class="section-sub">Grouped by regulatory domain</span></h2>
+    <div class="index-grid" id="jumpIndex"></div>
+
+    <!-- Classification Flow Diagram -->
+    <h2 class="section-title">Dual-Use Screening Flow <span class="section-sub">Fast-lookup decision gates</span></h2>
+    <div class="diagram-card">
+      <svg viewBox="0 0 920 130" width="100%" height="130" role="img" aria-label="Dual-use export classification flow diagram">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#28596b" />
+          </marker>
+        </defs>
+        <rect x="6" y="24" width="148" height="72" rx="6" fill="#e6eff2" stroke="#28596b" stroke-width="1.5"/>
+        <text x="80" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="#1b242c">1. Military Check</text>
+        <text x="80" y="72" text-anchor="middle" font-size="10.5" fill="#52606d">Designed/modified for</text>
+        <text x="80" y="85" text-anchor="middle" font-size="10.5" fill="#52606d">military? → CML</text>
+
+        <line x1="154" y1="60" x2="188" y2="60" stroke="#28596b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="190" y="24" width="158" height="72" rx="6" fill="#ffffff" stroke="#bfd3da" stroke-width="1.5"/>
+        <text x="269" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="#1b242c">2. Item / Component</text>
+        <text x="269" y="72" text-anchor="middle" font-size="10.5" fill="#52606d">Principal element test</text>
+        <text x="269" y="85" text-anchor="middle" font-size="10.5" fill="#52606d">(General Note 2; &gt;35%)</text>
+
+        <line x1="348" y1="60" x2="382" y2="60" stroke="#28596b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="384" y="24" width="158" height="72" rx="6" fill="#ffffff" stroke="#bfd3da" stroke-width="1.5"/>
+        <text x="463" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="#1b242c">3. Cat 5 Pt 2 / GISN</text>
+        <text x="463" y="72" text-anchor="middle" font-size="10.5" fill="#52606d">InfoSec/crypto overrides</text>
+        <text x="463" y="85" text-anchor="middle" font-size="10.5" fill="#52606d">NSN &amp; GSN exemptions</text>
+
+        <line x1="542" y1="60" x2="576" y2="60" stroke="#28596b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="578" y="24" width="158" height="72" rx="6" fill="#ffffff" stroke="#bfd3da" stroke-width="1.5"/>
+        <text x="657" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="#1b242c">4. Threshold Match</text>
+        <text x="657" y="72" text-anchor="middle" font-size="10.5" fill="#52606d">Cat 0–9 parameters,</text>
+        <text x="657" y="85" text-anchor="middle" font-size="10.5" fill="#52606d">CAS, weight %, notes</text>
+
+        <line x1="736" y1="60" x2="770" y2="60" stroke="#28596b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="772" y="24" width="142" height="72" rx="6" fill="#fbf6ec" stroke="#d8b97c" stroke-width="1.5"/>
+        <text x="843" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="#7a520b">5. Authority / Hold</text>
+        <text x="843" y="72" text-anchor="middle" font-size="10.5" fill="#7a520b">Export license required</text>
+        <text x="843" y="85" text-anchor="middle" font-size="10.5" fill="#7a520b">before shipment/transfer</text>
+      </svg>
+      <div class="diagram-caption">Grounded in Part I General Notes 1–4, NTN, GTN, NSN, GSN, GISN, and Category 4 "Principal element" definition (source pp. 3–5, 20).</div>
+    </div>
+
+    <!-- Policy Modules -->
+    <h2 class="section-title">Policy Modules <span class="section-sub" id="moduleCountLabel"></span></h2>
+    <div id="modulesContainer"></div>
+
+    <!-- Decision & Rule Matrix -->
+    <h2 class="section-title" id="matrix">Decision &amp; Rule Matrix <span class="section-sub">Filterable by domain chip above</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Clause ID</th>
+            <th>Topic / Control Trigger</th>
+            <th>Key Threshold / Rule</th>
+            <th>Approver / Authority</th>
+            <th>Deadline / Timing</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Scenario Checks -->
+    <h2 class="section-title" id="scenarios">Quick Scenario Checks <span class="section-sub">Click a prompt to reveal the grounded ruling</span></h2>
+    <div id="scenariosContainer"></div>
+
+    <!-- Compact Glossary -->
+    <h2 class="section-title" id="glossary">Compact Glossary <span class="section-sub">Acronyms, defined terms &amp; units</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Term / Acronym</th>
+            <th>Definition (Source-Grounded)</th>
+            <th>Categories / Scope</th>
+          </tr>
+        </thead>
+        <tbody id="glossaryBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Source & Governance Notes -->
+    <h2 class="section-title" id="governance">Source &amp; Governance Notes</h2>
+    <div class="gov-panel">
+      <ul>
+        <li><strong>Source Authority:</strong> Commission Delegated Regulation (EU) 2026/2288 of 14 September 2026, published in the Official Journal of the European Union (L series) on 19 November 2026. Directly applicable in all EU Member States from 20 November 2026 (Article 2).</li>
+        <li><strong>Internal Ownership Gaps:</strong> Internal policy owner, escalation SLA, internal approval workflow, and next corporate review date are <em>Not stated in source</em>. Assign internal Export Compliance Officer ownership before production rollout.</li>
+        <li><strong>Document Coverage Note:</strong> The Table of Contents (p. 3) lists Parts I–XI (Categories 0–9). The provided source extract spans pp. 1–150 (through entry <code>3D101</code>). Categories 4–9 control entries are not present in the extract and are flagged as pending source ingestion.</li>
+        <li><strong>Number Formatting Convention:</strong> Per Official Journal English editorial practice (p. 5), a comma is used as the decimal separator (e.g., <code>0,9 µm</code>, <code>1,5 m</code>) and thin spaces separate thousands (e.g., <code>1 000</code>). This guide preserves source decimal figures verbatim where quoting thresholds.</li>
+        <li><strong>CAS Number Caveat:</strong> Per General Note 4 (p. 4), CAS Registry Numbers are aids only and are not unique identifiers across hydrates, isotopically-labelled forms, stereoisomers, or mixtures.</li>
+      </ul>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Link copied</div>
+
+  <script>
+    const POLICY_MODULES = [
+      {
+        id: "POL-REG.1",
+        domain: "Governance",
+        title: "Regulatory Scope, Effective Date & International Regimes",
+        aliases: ["effective date", "2026/2288", "2021/821", "scope", "wassenaar", "australia group", "mtcr", "nsg", "cwc", "brokering", "transit", "technical assistance", "deadline"],
+        tags: ["Approvals", "Deadlines"],
+        summary: "Replaces Annex I to Regulation (EU) 2021/821 effective 20 November 2026 to implement 2025/2026 multilateral export control commitments.",
+        requirement: "Applies to exporters, brokers, and technical-assistance providers in or established in the EU dealing in listed dual-use items exported from, in transit through, or brokered to a third country. Updates Annex I to reflect commitments accepted under the Australia Group, MTCR, NSG, Wassenaar Arrangement (including additional commitments notified 15 April 2026), and CWC.",
+        scenario: "An EU-based engineering firm plans to ship a previously uncontrolled semiconductor tool in December 2026. Because Regulation (EU) 2026/2288 entered into force on 20 November 2026, the firm must re-screen the shipment against the 2026 Annex I list before export.",
+        rules: [
+          "Adopted: 14 September 2026 (Brussels, Ursula von der Leyen).",
+          "Published in OJ L series: 19 November 2026.",
+          "Entry into force: Day following publication — 20 November 2026 (Article 2).",
+          "Binding in its entirety and directly applicable in all EU Member States without national transposition.",
+          "Controlled activities: export from EU, transit through EU, brokering services, technical assistance, and intra-EU transfers as referenced in Reg. (EU) 2021/821."
+        ],
+        procedure: [
+          "Verify shipment date is on or after 20 November 2026.",
+          "Re-screen product BOM, software, and technical data against the replaced Annex I (Reg. 2026/2288).",
+          "Check multilateral regime origin if assessing national licensing policy (AG, MTCR, NSG, WA, CWC).",
+          "Hold shipment and escalate to Member State competent authority if item is newly controlled."
+        ],
+        workedCase: {
+          rule: "Article 2: Effective date = OJ publication date + 1 day.",
+          facts: "OJ L publication date = 19.11.2026. Planned export date = 25.11.2026.",
+          outcome: "Reg. (EU) 2026/2288 applies in full (effective 20.11.2026). Must screen against 2026 Annex I."
+        },
+        traps: [
+          "Do not assume prior 2025 classification determinations remain valid after 15 April 2026 Wassenaar additions.",
+          "Readiness check: Is the ERP/PLM classification table updated to Reg. (EU) 2026/2288?",
+          "Readiness check: Are open quotes and multi-year contracts flagged for re-screening?"
+        ]
+      },
+      {
+        id: "POL-GN.1",
+        domain: "Notes & Exemptions",
+        title: "General Notes: Military Overlap, Principal Element & Used Goods",
+        aliases: ["military", "cml", "principal element", "used goods", "second-hand", "refurbished", "plant", "non-controlled goods", "35%"],
+        tags: ["Thresholds", "Escalations"],
+        summary: "Controls cover both new and used items, defer military items to the Common Military List, and prevent bypassing controls via non-controlled assemblies.",
+        requirement: "Applies to all hardware classifications in Annex I. Goods designed or modified for military use must be checked against the EU Common Military List (Council Common Position 2008/944/CFSP). Non-controlled goods containing controlled components are captured if those components are the principal element and can feasibly be removed or used for other purposes.",
+        scenario: "A company sells a used industrial machine containing a removable high-precision controller. Neither the machine's age nor its non-controlled chassis exempts the controlled controller from export screening.",
+        rules: [
+          "General Note 1: Military-designed/modified items → see EU Common Military List ('SEE ALSO MILITARY GOODS CONTROLS').",
+          "General Note 2 (Principal Element): Weigh quantity, value, technological know-how, and feasibility of removal/other use.",
+          "Category 4 quantitative benchmark (p. 20): replacement value > 35% of total system value = 'principal element'.",
+          "General Note 3: Controls apply equally to NEW and USED goods."
+        ],
+        procedure: [
+          "Confirm whether the item was designed or modified for military use; if yes, route to Military Goods Controls.",
+          "List every Annex I-controlled component embedded in an otherwise non-controlled system.",
+          "Evaluate removability, quantity, technological know-how, and element value vs. total system selling price.",
+          "Apply dual-use control classification if the embedded component is the principal element."
+        ],
+        workedCase: {
+          rule: "Principal element test (Cat 4 benchmark): Element cost ÷ Total system price > 35%.",
+          facts: "Manufacturer pays €42,000 for a controlled embedded module; total system selling price to unrelated buyer is €100,000; module can be unbolted.",
+          outcome: "Ratio = 42% (> 35%) and feasibly removable → principal element triggered; treat system as controlled."
+        },
+        traps: [
+          "Common trap: Treating surplus, demo, or refurbished equipment as exempt — General Note 3 explicitly covers used goods.",
+          "Readiness check: Did engineering confirm whether controlled sub-assemblies can be detached without destroying them?",
+          "Readiness check: Have you checked both EU CML and national Member State military lists?"
+        ]
+      },
+      {
+        id: "POL-GN.2",
+        domain: "Notes & Exemptions",
+        title: "Chemicals & CAS Registry Number Structural Formula Rule",
+        aliases: ["cas", "chemical", "hydrate", "isomer", "stereoisomer", "isotope", "mixture", "structural formula"],
+        tags: ["Thresholds", "Escalations"],
+        summary: "Controls apply to chemicals of the same structural formula regardless of name or CAS Registry Number.",
+        requirement: "Applies to all chemical entries (e.g., 1C350, 1C450). CAS numbers are provided only to assist identification; exporters must verify the exact structural formula including hydrates, isotopically-labelled forms, and stereoisomers.",
+        scenario: "A supplier ships a hydrated salt form of a listed chemical precursor whose CAS number differs from the anhydrous form printed in 1C350.",
+        rules: [
+          "Same structural formula = controlled, regardless of commercial name or CAS number.",
+          "Includes: hydrates, isotopically-labelled forms, and all possible stereoisomers.",
+          "Mixtures containing a listed chemical may carry a different CAS number than the pure substance."
+        ],
+        procedure: [
+          "Obtain the full chemical composition, structural formula, and Safety Data Sheet (SDS).",
+          "Check base molecule and all stereoisomer/hydrate/isotopic variants against Annex I entries.",
+          "Calculate weight percentage of each controlled constituent in any mixture (see POL-1.3)."
+        ],
+        workedCase: {
+          rule: "General Note 4: CAS numbers are non-unique; structural formula governs control status.",
+          facts: "Substance is a hydrate of a listed 1C350 precursor with a different CAS number on the commercial invoice.",
+          outcome: "Still controlled under the corresponding 1C350 entry unless a mixture weight-% note exempts it."
+        },
+        traps: [
+          "Common trap: Relying solely on automated CAS-number-only ERP screening — misses isomers, hydrates, and mixtures.",
+          "Readiness check: Was a chemist or SDS review used to confirm structural formula equivalence?"
+        ]
+      },
+      {
+        id: "POL-TN.1",
+        domain: "Notes & Exemptions",
+        title: "Nuclear & General Technology Notes (NTN & GTN)",
+        aliases: ["technology", "ntn", "gtn", "basic scientific research", "public domain", "patent", "technical data", "technical assistance", "nda", "training", "consulting"],
+        tags: ["Exemptions", "Approvals"],
+        summary: "Controls 'technology' required for development, production, or use of controlled goods, with exemptions for public domain, basic research, and minimum installation data.",
+        requirement: "NTN applies to Category 0 (Section E); GTN applies to Categories 1–9 (Section E). Covers both 'technical data' (blueprints, models, formulae, manuals) and 'technical assistance' (instructions, skills, training, consulting). Technology remains controlled even when applicable to non-controlled goods.",
+        scenario: "An engineer emails CAD blueprints or conducts an online training session for a non-EU customer on manufacturing a controlled composite structure.",
+        rules: [
+          "Controlled scope: 'technology' 'required' for 'development', 'production', or 'use' of controlled goods.",
+          "Exemption — 'In the public domain': available without restrictions on further dissemination (copyright does not disqualify).",
+          "Exemption — 'Basic scientific research': experimental/theoretical work for fundamental knowledge, not a specific practical aim.",
+          "Exemption — Minimum necessary for installation, operation, maintenance (checking), or repair of authorised/non-controlled goods.",
+          "GTN carve-out: Minimum installation/maintenance exemption does NOT release 1E002.e., 1E002.f., 8E002.a., or 8E002.b.",
+          "GTN only: Minimum necessary information for patent applications is also released."
+        ],
+        procedure: [
+          "Identify whether the transfer is tangible (USB/manual) or intangible (email, cloud share, video call, training).",
+          "Confirm if the information is 'required' (peculiarly responsible for achieving/extending controlled performance).",
+          "Verify if any NTN/GTN exemption applies (public domain, basic scientific research, patent app under GTN, or minimum O&M).",
+          "If not exempt — or if in 1E002.e/f or 8E002.a/b — require an export authorisation prior to sharing."
+        ],
+        workedCase: {
+          rule: "GTN Note: Minimum O&M exemption does NOT release 1E002.f. (repair of controlled composite structures).",
+          facts: "EU firm sends detailed repair instructions for a 1A002 composite structure to a buyer in a third country under an authorised sale.",
+          outcome: "Not exempt under GTN minimum O&M rule; requires separate technology authorisation under 1E002.f. (unless covered by civil aircraft manual note)."
+        },
+        traps: [
+          "Common trap: Assuming an NDA or internal R&D collaboration is exempt — restricted dissemination defeats 'in the public domain'.",
+          "Readiness check: Is the technical data stripped to minimum O&M before sending field service manuals abroad?"
+        ]
+      },
+      {
+        id: "POL-SN.1",
+        domain: "Notes & Exemptions",
+        title: "Nuclear & General Software Notes (NSN & GSN)",
+        aliases: ["software", "nsn", "gsn", "object code", "source code", "retail", "public domain", "waiver", "exception", "otc"],
+        tags: ["Exemptions", "Approvals"],
+        summary: "Overrides Section D controls for generally available retail software, public-domain software, and minimum necessary object code — except Category 5 Part 2.",
+        requirement: "NSN overrides Category 0 Section D; GSN overrides Categories 1–9 Section D. Releases software that is generally available to the public (sold unrestricted from retail stock and user-installable), in the public domain, or minimum necessary object code for authorised hardware.",
+        scenario: "A vendor exports a commercial off-the-shelf software package downloadable online without restriction and installable by the customer without substantial supplier support.",
+        rules: [
+          "GSN a. (Mass-market/Retail): sold from stock at retail selling points without restriction (OTC, mail, electronic, or phone) AND designed for user installation without further substantial supplier support.",
+          "GSN b.: 'In the public domain' (no restrictions on further dissemination).",
+          "GSN c. / NSN: minimum necessary 'object code' (compiled executable, NOT source code) for installation, operation, maintenance (checking), or repair of authorised goods.",
+          "Critical carve-out: Neither NSN nor GSN a./c. releases 'software' specified in Category 5, Part 2 ('Information Security')."
+        ],
+        procedure: [
+          "Check if the software contains Category 5, Part 2 ('Information Security') functionality first (see POL-IS.1).",
+          "Confirm whether distribution is object code only or includes source code.",
+          "If commercial retail, verify both unrestricted retail sale and user self-installation criteria.",
+          "Document the applicable GSN/NSN rationale in the shipping record."
+        ],
+        workedCase: {
+          rule: "GSN c. releases only compiled 'object code' (not source code) and does not release Cat 5 Pt 2.",
+          facts: "Company emails uncompiled source code for a CNC machine controller (2D001) to a customer's overseas engineer for troubleshooting.",
+          outcome: "Not exempt under GSN c. because it is source code, not object code."
+        },
+        traps: [
+          "Common trap: Using GSN to release encryption software — Cat 5 Part 2 is explicitly carved out of NSN and GSN a./c.",
+          "Readiness check: Does installation require substantial supplier engineering support? If yes, GSN a. fails."
+        ]
+      },
+      {
+        id: "POL-IS.1",
+        domain: "Notes & Exemptions",
+        title: "General 'Information Security' Note (GISN)",
+        aliases: ["gisn", "information security", "cryptography", "encryption", "crypto", "cryptanalysis", "category 5 part 2", "5a002", "5d002", "nda"],
+        tags: ["Escalations", "Exemptions"],
+        summary: "Requires all 'information security' items or functions to be evaluated under Category 5, Part 2 even when embedded in other products.",
+        requirement: "Applies to all hardware, software, and technology containing encryption, cryptographic activation, cryptanalysis, or computer security functions (excluding fault-tolerance/malfunction safeguards).",
+        scenario: "An industrial IoT sensor classified as non-controlled hardware includes an embedded AES encryption chip or licence-key cryptographic activation feature.",
+        rules: [
+          "GISN rule: Evaluate 'information security' items/functions against Category 5, Part 2 even if they are components, software, or functions of other items.",
+          "Includes: 'cryptography' (using secret parameters/keys), 'cryptographic activation' (unique hardware/software licence keys), 'cryptanalysis', and compromising-emanation protection.",
+          "Excludes: 'fixed' data compression/coding techniques that cannot accept externally supplied keys/parameters, and pure 'authentication' without file/text encryption."
+        ],
+        procedure: [
+          "Ask product engineering whether the item performs encryption, decryption, or cryptographic activation.",
+          "Distinguish authentication-only or fixed compression from secret-parameter cryptography.",
+          "If cryptography is present, route directly to Category 5, Part 2 review (note: Cat 5 full text is outside the 150-page extract)."
+        ],
+        workedCase: {
+          rule: "GISN: Embedded cryptographic activation bound to a single item/customer triggers Cat 5 Pt 2 review.",
+          facts: "Manufacturer ships hardware with a digitally signed licence key that unlocks full encryption capabilities.",
+          outcome: "Cannot rely on base hardware classification or GSN; must evaluate under Category 5, Part 2."
+        },
+        traps: [
+          "Common trap: Confusing authentication (PIN/password checking) with full file encryption — authentication alone is defined separately.",
+          "Readiness check: Is the full Category 5 Part 2 text checked alongside this guide for crypto exports?"
+        ]
+      },
+      {
+        id: "POL-0.1",
+        domain: "Cat 0 · Nuclear",
+        title: "Category 0: Nuclear Reactors, Isotope Separation & Materials",
+        aliases: ["nuclear", "reactor", "uranium", "plutonium", "thorium", "deuterium", "heavy water", "graphite", "0a001", "0b001", "0c001", "0c002", "0c003", "0c004", "uf6", "centrifuge"],
+        tags: ["Thresholds", "Approvals", "Escalations"],
+        summary: "Controls nuclear reactors, uranium enrichment/reprocessing plant and components, heavy water plant, special fissile materials, deuterium, and nuclear-grade graphite.",
+        requirement: "Applies to nuclear-related systems (0A001), isotope separation/conversion/reprocessing equipment (0B001–0B007), nuclear materials (0C001–0C005), software (0D001), and technology (0E001).",
+        scenario: "A lab exports high-purity graphite blocks (purity < 5 ppm boron equivalent, density > 1,50 g/cm³) in a 2 kg shipment to a university research facility.",
+        rules: [
+          "0A001.f.: Zirconium metal/alloy tubes for fuel cladding > 10 kg.",
+          "0B001.b.: High strength-to-density materials (maraging steel ≥ 1,95 GPa; Al alloy ≥ 0,46 GPa; fibrous specific modulus > 3,18×10⁶ m, specific tensile strength > 7,62×10⁴ m).",
+          "0C001 exemptions: ≤ 4 g natural/depleted uranium in sensing component; DU ballasts/counter-weights ≤ 100 kg; alloys < 5% thorium.",
+          "0C002 exemption: ≤ 4 'effective grammes' special fissile material in a sensing component.",
+          "0C003: Deuterium/heavy water with isotopic ratio > 1:5 000.",
+          "0C004: Graphite purity < 5 ppm boron equivalent, density > 1,50 g/cm³, > 1 kg — ONLY if for 'nuclear reactor' use (competent authority determines)."
+        ],
+        procedure: [
+          "Identify nuclear isotope, purity, mass/quantity, and intended end-use (especially reactor vs. non-reactor for 0C004).",
+          "Check 'effective gramme' formula for enriched uranium/plutonium.",
+          "Verify sensing-component or civil non-nuclear exemptions.",
+          "Escalate any positive match to the national nuclear/dual-use competent authority."
+        ],
+        workedCase: {
+          rule: "Effective gramme (p. 14): U enriched ≥ 1% U-235 → weight (g) × (enrichment as decimal)².",
+          facts: "100 g of uranium enriched to 20% U-235 (0,20) inside a sensing component.",
+          outcome: "Effective grammes = 100 × (0,20)² = 4,0 g (at threshold; ≤ 4 effective grammes exempt under 0C002 note)."
+        },
+        traps: [
+          "Common trap: Assuming any pure graphite > 1 kg is controlled — 0C004 explicitly exempts graphite NOT for nuclear reactor use.",
+          "Readiness check: Has the competent authority confirmed non-reactor end-use in writing for borderline 0C004 graphite?"
+        ]
+      },
+      {
+        id: "POL-1.1",
+        domain: "Cat 1 · Materials",
+        title: "Category 1A: Composites, Protective Equipment, Body Armour & Explosives",
+        aliases: ["composite", "laminate", "gas mask", "papr", "body armour", "ied", "detonator", "ebw", "shaped charge", "1a001", "1a002", "1a004", "1a005", "1a006", "1a007", "1a008", "neq", "trace detection"],
+        tags: ["Thresholds", "Exemptions"],
+        summary: "Controls aerospace fluorinated seals, high-modulus composites, CBRN protective/detection gear, civilian-grade body armour, IED disposal gear, and electrical detonators.",
+        requirement: "Covers Category 1A systems, equipment, and components (1A001–1A227) not specially designed for military use.",
+        scenario: "An airline maintenance team ships an epoxy-impregnated carbon-fibre repair patch (0,8 m² area, 1,8 m length, 50 mm width) to repair a civil aircraft wing.",
+        rules: [
+          "1A002 Note 1 (Civil aircraft repair): Exempts epoxy carbon-fibre composites if area ≤ 1 m², length ≤ 2,5 m, AND width > 15 mm.",
+          "1A002 Note 5: Exempts chopped/milled/cut carbon fibres ≤ 25,0 mm long.",
+          "1A004.d.: Trace explosives detection < 1 ppm vapour or < 1 mg solid/liquid (exempts lab-use equipment and walk-through portals).",
+          "1A005: Hard body armour plates ≤ NIJ Level IIIA (NIJ 0101.06, July 2008); exempt when accompanying user for personal protection.",
+          "1A008.a.: Shaped charges with NEQ > 90 g AND outer casing diameter ≥ 75 mm."
+        ],
+        procedure: [
+          "Check dimensions (area, length, width) and end-use (civil aircraft repair vs. general manufacturing).",
+          "For 1A004 protective gear, confirm whether it is limited to civil OH&S (mining, medical, food, etc.) or proven effective against CBRN/simulants.",
+          "For body armour/IED gear, verify whether it accompanies its user/operator."
+        ],
+        workedCase: {
+          rule: "1A002 Note 1: Exempt if epoxy carbon composite for civil aircraft repair AND area ≤ 1 m², length ≤ 2,5 m, width > 15 mm.",
+          facts: "Patch is 0,8 m², 1,8 m long, 0,05 m (50 mm) wide, epoxy-impregnated carbon fibre for civil aircraft repair.",
+          outcome: "All three criteria met → EXEMPT from 1A002."
+        },
+        traps: [
+          "Common trap: Overlooking Technical Note 1 to 1A004 — civil-industry OH&S gear IS controlled if tested/proven effective against CBRN agents, simulants, or RCAs.",
+          "Readiness check: For carbon repair patches, is the width strictly greater than 15 mm?"
+        ]
+      },
+      {
+        id: "POL-1.2",
+        domain: "Cat 1 · Materials",
+        title: "Category 1B/1C: Production Equipment, Alloys & Fibrous Materials",
+        aliases: ["filament winding", "tape laying", "prepreg", "superalloy", "maraging steel", "titanium", "aluminium", "beryllium", "tritium", "1b001", "1b117", "1b201", "1c002", "1c010", "1c116", "1c216", "additive manufacturing"],
+        tags: ["Thresholds"],
+        summary: "Controls composite-manufacturing machines, propellant mixers, high-strength metal alloys/powders, and carbon/organic/inorganic fibres.",
+        requirement: "Applies to production equipment (1B001–1B504) and raw/semi-fabricated materials (1C001–1C241, 1C507–1C513).",
+        scenario: "A workshop exports a filament winding machine with 3 coordinated servo axes capable of winding cylindrical composite tubes of 200 mm ID and 1 m length.",
+        rules: [
+          "1B001.a.: Filament winding machines ≥ 3 primary servo axes; 1B201.a.: ≥ 2 axes, tube ID 75–650 mm, length ≥ 300 mm.",
+          "1B001.b. vs. g.: Tape-laying (band width > 25,4 mm to 304,8 mm, ≥ 5 axes) vs. Tow-placement (≤ 25,4 mm, ≥ 2 axes).",
+          "1B117: Vacuum batch mixers (0–13,326 kPa) with temp control, ≥ 110 L volume, off-centre kneading shaft.",
+          "1C010.b.: Carbon fibres — specific modulus > 14,65×10⁶ m AND specific tensile strength > 26,82×10⁴ m.",
+          "1C216: Maraging steel ≥ 1 950 MPa UTS at 20 °C (exempt if all linear dimensions ≤ 75 mm)."
+        ],
+        procedure: [
+          "Count coordinated primary servo axes and check band/tube dimensions.",
+          "Verify material mechanical properties (UTS, specific modulus, specific tensile strength) at specified test temp (20–23 °C).",
+          "Check semi-fabricated vs. finished-item status (1C Technical Note)."
+        ],
+        workedCase: {
+          rule: "1C216: Maraging steel capable of UTS ≥ 1 950 MPa at 20 °C is controlled unless all linear dimensions ≤ 75 mm.",
+          facts: "Supplier ships a maraging steel bar (UTS 2 000 MPa) measuring 60 mm × 60 mm × 100 mm.",
+          outcome: "One dimension (100 mm) exceeds 75 mm → CONTROLLED under 1C216."
+        },
+        traps: [
+          "Common trap: Checking maraging steel UTS only in its delivered (un-heat-treated) state — 'capable of' covers before OR after heat treatment.",
+          "Readiness check: Did you measure specific modulus/strength using ISO 10618:2004 Method A where required?"
+        ]
+      },
+      {
+        id: "POL-1.3",
+        domain: "Cat 1 · Materials",
+        title: "Category 1C350–1C450: Chemical Precursors, Pathogens & Mixtures",
+        aliases: ["chemical weapons", "precursor", "mixture", "1c350", "1c351", "1c353", "1c354", "1c450", "virus", "bacteria", "toxin", "ricin", "botulinum", "vaccine", "cwc"],
+        tags: ["Thresholds", "Exemptions", "Escalations"],
+        summary: "Controls chemical weapon precursors, toxic chemicals, human/animal/plant pathogens, genetic elements, and toxins, with weight-% mixture thresholds based on CWC status.",
+        requirement: "Applies to 91 listed precursors (1C350), human/animal pathogens and toxins (1C351), genetic elements/GMOs (1C353), plant pathogens (1C354), and CWC toxic chemicals/precursors (1C450).",
+        scenario: "A distributor plans to export an industrial chemical mixture containing 15% by weight of thiodiglycol (1C350.1) to a destination country.",
+        rules: [
+          "1C350 Notes 1–2 (listed precursors e.g. .1, .3, .5, .11–.13, etc.): Exempt if ≤ 10% wt to non-CWC State Party, or ≤ 30% wt to CWC State Party.",
+          "1C350 Note 3 (other listed precursors e.g. .2, .6–.10, .14–.16, etc.): Exempt if ≤ 30% wt regardless of CWC status.",
+          "1C450.a.1–a.2 (Amiton, PFIB): Exempt if ≤ 1% wt to non-CWC State Party, or ≤ 30% wt to CWC State Party.",
+          "1C350/1C450 Note 4: Exempts consumer goods packaged for retail sale for personal or individual use.",
+          "1C351/1C353: Does NOT control 'vaccines' or 'immunotoxins'; botulinum/conotoxins exempt if authorised pre-packaged human medicine."
+        ],
+        procedure: [
+          "Identify exact chemical/biological agent and verify destination's CWC State Party status (opcw.org).",
+          "Calculate individual component weight percentage in the mixture (do not sum unless specified).",
+          "Check retail consumer-good or licensed vaccine/medical product exemptions.",
+          "Escalate any biological pathogen/toxin or > threshold mixture to Compliance before shipment."
+        ],
+        workedCase: {
+          rule: "1C350 Notes 1–2: For 1C350.1 (thiodiglycol), max exempt wt% is 10% (non-CWC) vs. 30% (CWC Party).",
+          facts: "Mixture contains 15% by weight thiodiglycol. Destination A is a CWC State Party; Destination B is NOT.",
+          outcome: "Destination A (15% ≤ 30%): EXEMPT under Note 2. Destination B (15% > 10%): CONTROLLED under 1C350.1."
+        },
+        traps: [
+          "Common trap: Using the 30% mixture rule for ALL destinations — non-CWC destinations drop to 10% (1C350/1C450.b) or 1% (1C450.a.1–a.2).",
+          "Readiness check: Confirm whether the destination country is a CWC State Party before applying Note 2."
+        ]
+      },
+      {
+        id: "POL-2.1",
+        domain: "Cat 2 · Processing",
+        title: "Category 2B: Machine Tools, Repeatability & Dimensional Inspection",
+        aliases: ["cnc", "machine tool", "milling", "turning", "grinding", "cmm", "repeatability", "isostatic press", "robot", "2b001", "2b004", "2b006", "2b007", "2b201", "2b206", "contouring control"],
+        tags: ["Thresholds"],
+        summary: "Controls precision CNC machine tools, hot isostatic presses, CMMs, laser interferometers, and radiation-hardened/explosive-handling robots.",
+        requirement: "Applies to machine tools for cutting/removing metals, ceramics, or composites (2B001, 2B201), inspection equipment (2B006, 2B206), and robots (2B007, 2B207).",
+        scenario: "A factory exports a 3-axis CMM with a manufacturer-specified volumetric maximum permissible error E0,MPE of (1,5 + L/1 000) µm measured per ISO 10360-2:2009.",
+        rules: [
+          "2B001.a. (Turning, ≥ 2 contouring axes): UPR ≤ 0,9 µm (travel < 1,0 m) or ≤ 1,1 µm (travel ≥ 1,0 m).",
+          "2B001.b.2. (Milling, ≥ 5 contouring axes): UPR ≤ 0,9 µm (< 1 m); ≤ 1,4 µm (1 to < 4 m); ≤ 6,0 µm (≥ 4 m).",
+          "2B006.a. (CMM, 3D volumetric): E0,MPE ≤ (1,7 + L/1 000) µm (L = measured length in mm, ISO 10360-2:2009).",
+          "2B206.a.2. (CMM, ≥ 3 axes): E0,MPE ≤ (1,7 + L/800) µm.",
+          "2B007.c.: Robots radiation-hardened > 5×10³ Gy (silicon) or rated for altitudes > 30 000 m."
+        ],
+        procedure: [
+          "Use 'all compensations available' and the most accurate probe/configuration specified by the manufacturer.",
+          "Evaluate multi-function machines (e.g., mill-turn) against EACH applicable entry (2B001.a., b., c.).",
+          "Remember: a 'tilting spindle' counts as a rotary axis (2B Technical Note 4)."
+        ],
+        workedCase: {
+          rule: "2B006.a. formula: Threshold = (1,7 + L/1 000) µm where L is measured length in mm.",
+          facts: "CMM has L = 1 000 mm and stated E0,MPE = 2,5 µm.",
+          outcome: "Threshold = 1,7 + (1 000 / 1 000) = 2,7 µm. Since 2,5 µm ≤ 2,7 µm (better than threshold) → CONTROLLED under 2B006.a."
+        },
+        traps: [
+          "Common trap: Forgetting 'less is better' for accuracy/repeatability — a smaller µm number is MORE accurate and triggers control.",
+          "Readiness check: For machine tools longer than 2 m, was repeatability evaluated over 2 m segments per ISO 230-2:2014?"
+        ]
+      },
+      {
+        id: "POL-2.2",
+        domain: "Cat 2 · Processing",
+        title: "Category 2B350–2B510: Chemical, Bio Processing & Metal AM Equipment",
+        aliases: ["biolab", "fermenter", "bioreactor", "bsl3", "bsl4", "centrifuge", "freeze dryer", "spray dryer", "dna synthesizer", "peptide synthesizer", "reactor vessel", "2b350", "2b351", "2b352", "2b510", "3d printer"],
+        tags: ["Thresholds", "Exemptions"],
+        summary: "Controls corrosion-resistant chemical vessels, toxic gas monitors, P3/P4 biosafety equipment, fermenters, nucleic acid/peptide synthesisers, and closed-loop metal additive manufacturing.",
+        requirement: "Applies to chemical processing equipment with wetted corrosion-resistant surfaces (2B350), toxic gas monitors (2B351), biological manufacturing/handling gear (2B352), and metal AM with co-axial/paraxial closed-loop monitoring (2B510).",
+        scenario: "A biotech company exports an automated nucleic acid synthesiser designed to generate continuous nucleic acids of 0,8 kilobases in length.",
+        rules: [
+          "2B350.a.: Reaction vessels 0,1 m³ (100 L) to < 20 m³ (20 000 L) with wetted corrosion-resistant alloys/glass/fluoropolymers (> 35% F).",
+          "2B351.a.: Continuous toxic gas monitors with minimum detection limit < 0,3 mg/m³.",
+          "2B352.a.: P3/P4 (BL3/BL4) containment facilities & fixed pass-through autoclaves/showers/doors.",
+          "2B352.b.1.: Fermenters/bioreactors ≥ 20 L internal volume (no aerosol propagation).",
+          "2B352.c.: Continuous centrifugal separators > 100 L/h (no aerosol propagation).",
+          "2B352.e.: Sterilisable freeze-dryers 10 kg to < 1 000 kg ice / 24 h.",
+          "2B352.i.: Automated nucleic acid synthesisers > 0,5 kilobases.",
+          "2B352.j.: Automated peptide synthesisers ≥ 1 mmol system synthesis scale."
+        ],
+        procedure: [
+          "Check ALL wetted (direct chemical-contact) surfaces — interchangeable gaskets/seals do not alone determine control (2B350 Note 1).",
+          "Verify internal volume (L), flow rate (L/h), ice capacity (kg/24h), or synthesis length/scale against thresholds.",
+          "For 2B510 metal 3D printers, check for inert/vacuum (≤ 100 Pa) atmosphere + co-axial/paraxial sensor + closed-loop build control."
+        ],
+        workedCase: {
+          rule: "2B352.i.: Automated nucleic acid synthesisers generating continuous nucleic acids > 0,5 kb are controlled.",
+          facts: "Instrument generates continuous strands up to 0,8 kb (800 bp).",
+          outcome: "0,8 kb > 0,5 kb → CONTROLLED under 2B352.i. (also check 2D352 for design/build software)."
+        },
+        traps: [
+          "Common trap: Treating single-use disposable bioreactors as exempt — Technical Note 1 to 2B352.b. explicitly includes single-use bioreactors.",
+          "Readiness check: Is the biosafety cabinet Class III (negative pressure, HEPA supply & exhaust, physical barrier)?"
+        ]
+      },
+      {
+        id: "POL-3.1",
+        domain: "Cat 3 · Electronics",
+        title: "Category 3A: ICs, ADCs/DACs, RF Amplifiers & AI Compute (TPP)",
+        aliases: ["chip", "ic", "adc", "dac", "fpga", "ai chip", "gpu", "tpp", "neural network", "3a001", "3a002", "3a501", "3a502", "cryocmos", "mmic", "cell", "battery", "data centre"],
+        tags: ["Thresholds", "Exemptions"],
+        summary: "Controls radiation-hardened/extended-temp ICs, high-speed ADCs/DACs, FPGAs, microwave MMICs, high-energy cells, and advanced AI/data-centre chips (TPP ≥ 6 000 or ≥ 1 600 with high density).",
+        requirement: "Applies to general-purpose electronic items (3A001, 3A002), nuclear/missile electronics (3A101–3A234), and newly expanded 3A501/3A502/3A504 items (cryoCMOS, AI compute TPP, high-LUT FPLDs, cryogenic coolers).",
+        scenario: "A cloud hardware supplier evaluates a data-centre AI accelerator chip rated at 400 MacTOPS (8-bit dense matrix) with an applicable non-planar logic die area of 400 mm².",
+        rules: [
+          "3A001.a.1.: Rad-hard ICs ≥ 5×10³ Gy (Si) total dose, ≥ 5×10⁶ Gy/s upset, or ≥ 5×10¹³ n/cm² fluence.",
+          "3A001.a.2.: Extended temp > 125 °C or < -55 °C (exempts civil automobile and railway train ICs).",
+          "3A001.a.5.a.: ADCs 10–11 bit > 600 MSPS; 12–13 bit > 400 MSPS; 14–15 bit > 250 MSPS; ≥ 16 bit > 65 MSPS.",
+          "3A001.a.7.: FPGAs/CPLDs > 700 single-ended I/Os OR ≥ 500 Gb/s aggregate one-way serial transceiver rate.",
+          "3A001.e.1.: Primary cells > 550 Wh/kg (> 50 W/kg) or > 50 Wh/kg (> 350 W/kg); Secondary cells > 500 Wh/kg at 20 °C.",
+          "3A501.a.16.: AI/compute ICs with TPP ≥ 6 000, OR (1 600 ≤ TPP < 6 000 AND performance density ≥ 5,92 for data centres).",
+          "3A502.i.: Assemblies/modules with user-configurable FPLDs having aggregate LUT input count ≥ 1 800 000."
+        ],
+        procedure: [
+          "Use datasheet dense-matrix peak MacTOPS and largest input bit-length to compute TPP.",
+          "Divide TPP by applicable non-planar logic die area (mm²) for performance density if 1 600 ≤ TPP < 6 000.",
+          "For ADCs, use output bit resolution (NOT ENOB) and aggregate sample rates only for interleaved ADCs."
+        ],
+        workedCase: {
+          rule: "3A501.a.16.: TPP = 2 × MacTOPS × bit_length; Performance density = TPP ÷ applicable die area (mm²).",
+          facts: "400 MacTOPS at 8-bit dense matrix; applicable non-planar die area = 400 mm²; data-centre chip.",
+          outcome: "TPP = 2 × 400 × 8 = 6 400 (≥ 6 000) → CONTROLLED under 3A501.a.16.a. (Performance density check not even needed.)"
+        },
+        traps: [
+          "Common trap: Using ENOB instead of raw output bit resolution for ADC screening — Technical Note 2 prohibits using ENOB.",
+          "Readiness check: Did you confirm whether the circuit board contains 2+ FPGAs whose aggregate LUT input count reaches 1 800 000 (3A502.i.)?"
+        ]
+      },
+      {
+        id: "POL-3.2",
+        domain: "Cat 3 · Electronics",
+        title: "Category 3B–3D: Lithography (EUV), Materials & ECAD Software",
+        aliases: ["euv", "lithography", "semiconductor", "mrf", "wafer", "ald", "dry etch", "sem", "gaafet", "ecad", "rtl", "gdsii", "3b001", "3b501", "3b503", "3c001", "3c002", "3d003", "3d006"],
+        tags: ["Thresholds", "Approvals"],
+        summary: "Controls semiconductor manufacturing equipment (epitaxy, EUV/DUV lithography, ALD, dry etching, SEM chip recovery), high-purity materials, and computational lithography/GAAFET ECAD software.",
+        requirement: "Applies to wafer fabrication/test equipment (3B001–3B504), semiconductor substrates/resists/precursors (3C001–3C509), and specialised software (3D001–3D006).",
+        scenario: "A chip-design firm shares an ECAD software module capable of RTL-to-GDSII implementation for Gate-All-Around (GAAFET) nanosheet transistors with an overseas subsidiary.",
+        rules: [
+          "3B001.f.1. (K = 0,35): Photo-optical/X-ray lithography < 193 nm wavelength OR MRF ≤ 45 nm.",
+          "3B501.f.1.b. (K = 0,25): Wavelength ≥ 193 nm, MRF ≤ 45 nm, AND dedicated chuck overlay ≤ 1,50 nm.",
+          "3B501.k.1.: Isotropic dry etching with SiGe:Si selectivity ≥ 100:1 (at ≥ 30% Ge).",
+          "3B503: SEM imaging with stage accuracy < 30 nm, > 2×10⁸ pixels, > 21 kV (exempts SEMI 200 mm+ FOUP tools).",
+          "3C003/3C004: Organo-metallic/hydride compounds > 99,999% purity (3C004 exempts ≥ 20 mol% inert/H2 dilution).",
+          "3D003: Computational lithography software for EUV masks/reticles.",
+          "3D006: ECAD software for GAAFET ICs (RTL-to-GDSII or power/timing optimisation)."
+        ],
+        procedure: [
+          "Compute MRF using the exact K-factor for the entry (0,35 for 3B001.f.1.b.; 0,25 for 3B501.f.1.b.).",
+          "Check EUV mask blanks (SEMI P37), pellicles, resist wavelengths, and isotropic/anisotropic etch parameters.",
+          "Verify ECAD and computational lithography tools before granting remote cloud/VPN access to overseas engineers."
+        ],
+        workedCase: {
+          rule: "3B501.f.1.b. formula: MRF = (exposure wavelength in nm × 0,25) ÷ maximum NA.",
+          facts: "Scanner wavelength = 193 nm, max NA = 1,35, dedicated chuck overlay = 1,20 nm.",
+          outcome: "MRF = (193 × 0,25) / 1,35 = 35,74 nm (≤ 45 nm) AND overlay 1,20 nm ≤ 1,50 nm → CONTROLLED under 3B501.f.1.b."
+        },
+        traps: [
+          "Common trap: Using K = 0,35 for a 193 nm scanner under 3B501.f.1.b. — 3B501 specifies K = 0,25 (stricter).",
+          "Readiness check: Does overseas R&D access to GAAFET ECAD tools (3D006) constitute an intangible software/technology export?"
+        ]
+      }
+    ];
+
+    const MATRIX_ROWS = [
+      { id: "POL-REG.1", domain: "Governance", topic: "Annex I 2026 Update", trigger: "Export, transit, brokering, tech assistance", approver: "Member State Competent Authority", deadline: "Effective 20 Nov 2026" },
+      { id: "POL-GN.1", domain: "Notes & Exemptions", topic: "Principal Element Test", trigger: "Controlled component in non-controlled goods (>35% Cat 4)", approver: "Internal Trade Compliance / Authority", deadline: "Pre-shipment" },
+      { id: "POL-TN.1", domain: "Notes & Exemptions", topic: "NTN / GTN Tech Transfer", trigger: "Technical data/assistance for dev/prod/use", approver: "Competent Authority (if non-exempt)", deadline: "Pre-transfer (incl. email/cloud)" },
+      { id: "POL-SN.1", domain: "Notes & Exemptions", topic: "NSN / GSN Software", trigger: "Object code vs. source code; retail vs. custom", approver: "Self-certify if exempt; else Authority", deadline: "Pre-download / release" },
+      { id: "POL-IS.1", domain: "Notes & Exemptions", topic: "GISN / InfoSec Override", trigger: "Embedded cryptography / activation keys", approver: "Cat 5 Pt 2 Specialist / Authority", deadline: "Pre-shipment" },
+      { id: "POL-0.1", domain: "Cat 0 · Nuclear", topic: "Nuclear Graphite (0C004)", trigger: "< 5 ppm BE, > 1,50 g/cm³, > 1 kg", approver: "Member State Competent Authority", deadline: "Pre-export determination" },
+      { id: "POL-1.1", domain: "Cat 1 · Materials", topic: "Civil Aircraft Repair (1A002)", trigger: "Epoxy carbon patch ≤1 m², ≤2,5 m, >15 mm wide", approver: "Exempt if all criteria met", deadline: "Pre-shipment log" },
+      { id: "POL-1.3", domain: "Cat 1 · Materials", topic: "CWC Chemical Mixtures (1C350)", trigger: ">10% (non-CWC) or >30% (CWC Party) by weight", approver: "Competent Authority", deadline: "Pre-export" },
+      { id: "POL-2.1", domain: "Cat 2 · Processing", topic: "CMM Volumetric Error (2B006.a)", trigger: "E0,MPE ≤ (1,7 + L/1 000) µm", approver: "Competent Authority", deadline: "Pre-shipment" },
+      { id: "POL-2.2", domain: "Cat 2 · Processing", topic: "Nucleic Acid Synthesiser (2B352.i)", trigger: "Automated, continuous > 0,5 kb", approver: "Competent Authority", deadline: "Pre-export" },
+      { id: "POL-3.1", domain: "Cat 3 · Electronics", topic: "AI / Data-Centre IC (3A501.a.16)", trigger: "TPP ≥ 6 000 (or ≥ 1 600 & density ≥ 5,92)", approver: "Competent Authority", deadline: "Pre-export / cloud deployment check" },
+      { id: "POL-3.2", domain: "Cat 3 · Electronics", topic: "193 nm Lithography (3B501.f.1.b)", trigger: "MRF ≤ 45 nm (K=0,25) & overlay ≤ 1,50 nm", approver: "Competent Authority", deadline: "Pre-export" }
+    ];
+
+    const SCENARIOS = [
+      {
+        q: "We are selling a used, 10-year-old 5-axis milling machine outside the EU. Does Annex I still apply?",
+        a: "Yes. Per General Note 3 (p. 3), goods specified in Annex I include both new and used goods. Evaluate its unidirectional positioning repeatability against 2B001.b. and 2B201.a."
+      },
+      {
+        q: "An engineer wants to email a customer the source code of a CNC controller to help debug a broken authorised machine. Is that covered by the General Software Note (GSN)?",
+        a: "No. GSN c. only releases the minimum necessary 'object code' (compiled executable), not 'source code'. It also never releases Category 5, Part 2 ('Information Security') software."
+      },
+      {
+        q: "Our product uses a non-controlled sensor, but we include a digitally signed licence key that unlocks AES encryption inside the device. Do we need to check Category 5, Part 2?",
+        a: "Yes. Under the General 'Information Security' Note (GISN, p. 5), 'cryptographic activation' (such as a serial number-based licence key or digitally signed certificate) must be evaluated against Category 5, Part 2 even when part of another item."
+      },
+      {
+        q: "We ship a mixture with 18% thiodiglycol (1C350.1) to a customer in a State NOT Party to the Chemical Weapons Convention. Is it exempt?",
+        a: "No. Under 1C350 Note 1 (p. 69), for States NOT Party to the CWC the mixture exemption cap is 10% by weight (compared to 30% for CWC States Party under Note 2). At 18%, it is controlled."
+      },
+      {
+        q: "A researcher wants to publish a theoretical paper on fundamental physics principles with no practical aim or dissemination restrictions. Is it controlled as 'technology'?",
+        a: "No. Both the Nuclear Technology Note (NTN) and General Technology Note (GTN) exclude 'basic scientific research' and information 'in the public domain' (even if copyrighted)."
+      }
+    ];
+
+    const GLOSSARY = [
+      { term: "APP", def: "Adjusted Peak Performance — adjusted peak rate for 64-bit+ floating point ops, in Weighted TeraFLOPS (WT).", scope: "Cat 4" },
+      { term: "CAS", def: "Chemical Abstracts Service Registry Number. Aids identification only; not unique across hydrates, isomers, or mixtures.", scope: "GN 4, Cat 1" },
+      { term: "CWC", def: "Chemical Weapons Convention. Determines 10%/1% vs. 30% mixture exemption thresholds in 1C350 and 1C450.", scope: "Cat 1" },
+      { term: "Effective gramme", def: "Pu/U-233: isotope wt (g). U enriched ≥1% U-235: wt (g) × (enrichment decimal)². U <1%: wt (g) × 0,0001.", scope: "Cat 0, 1" },
+      { term: "EUV", def: "Extreme Ultraviolet — electromagnetic wavelengths > 5 nm and < 124 nm.", scope: "Cat 3" },
+      { term: "GISN", def: "General 'Information Security' Note — requires Cat 5 Pt 2 review for embedded security/crypto functions.", scope: "Part I, Cat 5" },
+      { term: "GSN / NSN", def: "General / Nuclear Software Notes — override Section D for retail, public domain, or min. object code (not Cat 5 Pt 2).", scope: "Part I" },
+      { term: "GTN / NTN", def: "General / Nuclear Technology Notes — govern Section E 'technology' controls and research/public-domain exemptions.", scope: "Part I" },
+      { term: "MRF", def: "Minimum Resolvable Feature size = (exposure wavelength in nm × K) / max NA. K = 0,35 (3B001) or 0,25 (3B501).", scope: "Cat 3B" },
+      { term: "Principal element", def: "Component whose replacement value exceeds 35% of total system value (Cat 4 benchmark) and is feasibly removable.", scope: "GN 2, Cat 4" },
+      { term: "TPP", def: "Total Processing Performance = 2 × MacTOPS × bit_length, aggregated across all processing units on an IC.", scope: "3A501.a.16" },
+      { term: "UPR", def: "Unidirectional Positioning Repeatability — smaller of R↑ and R↓ per ISO 230-2:2014.", scope: "Cat 2B" }
+    ];
+
+    const SYNONYMS = {
+      "nda": ["public domain", "technology", "confidential", "technical data"],
+      "exception": ["exempt", "exemption", "note", "waiver", "not controlled"],
+      "waiver": ["exempt", "exemption", "authorisation", "licence"],
+      "crypto": ["cryptography", "encryption", "information security", "gisn"],
+      "encryption": ["cryptography", "information security", "gisn", "5a002"],
+      "ai": ["tpp", "neural network", "3a501", "data centre", "mactops"],
+      "gpu": ["tpp", "3a501", "neural network", "data centre"],
+      "cnc": ["machine tool", "contouring control", "2b001", "2b201", "milling"],
+      "biolab": ["fermenter", "bsl", "2b352", "bioreactor", "nucleic"],
+      "dna": ["nucleic acid", "2b352", "genetic"],
+      "3d printer": ["additive manufacturing", "2b510", "1b504"],
+      "second-hand": ["used goods", "general note 3"],
+      "refurbished": ["used goods", "general note 3"],
+      "tear gas": ["riot control", "rca", "1a004"],
+      "deadline": ["effective date", "20 november 2026", "19 november 2026"],
+      "license": ["authorisation", "approval", "competent authority"],
+      "licence": ["authorisation", "approval", "competent authority"]
+    };
+
+    const escapeHtml = (s) => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+    function highlightText(text, terms) {
+      let out = escapeHtml(text);
+      if (!terms.length) return out;
+      const safe = terms.filter(t => t.length > 1).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      if (!safe.length) return out;
+      const re = new RegExp(`(${safe.join('|')})`, 'gi');
+      return out.replace(re, '<mark>$1</mark>');
+    }
+
+    function expandTerms(query) {
+      const base = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const set = new Set(base);
+      base.forEach(w => {
+        if (SYNONYMS[w]) SYNONYMS[w].forEach(s => set.add(s));
+      });
+      return Array.from(set);
+    }
+
+    let activeFilter = "all";
+    let searchQuery = "";
+    let allExpanded = false;
+
+    function buildJumpIndex() {
+      const byDomain = {};
+      POLICY_MODULES.forEach(m => {
+        if (!byDomain[m.domain]) byDomain[m.domain] = [];
+        byDomain[m.domain].push(m);
+      });
+      const el = document.getElementById("jumpIndex");
+      el.innerHTML = Object.entries(byDomain).map(([dom, mods]) => `
+        <div class="index-card">
+          <h3>${escapeHtml(dom)}</h3>
+          <ul class="index-list">
+            ${mods.map(m => `<li><a href="#${m.id}"><span class="idx-id">${m.id}</span><span>${escapeHtml(m.title)}</span></a></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderModules() {
+      const rawTerms = searchQuery.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const expanded = expandTerms(searchQuery);
+      const container = document.getElementById("modulesContainer");
+
+      const scored = POLICY_MODULES.map(m => {
+        if (activeFilter !== "all") {
+          if (activeFilter.startsWith("tag:")) {
+            const tag = activeFilter.slice(4);
+            if (!m.tags.includes(tag)) return null;
+          } else if (m.domain !== activeFilter) {
+            return null;
+          }
+        }
+        const hay = [
+          m.id, m.domain, m.title, m.summary, m.requirement, m.scenario,
+          m.aliases.join(' '), m.tags.join(' '),
+          m.rules.join(' '), m.procedure.join(' '),
+          m.workedCase.rule, m.workedCase.facts, m.workedCase.outcome,
+          m.traps.join(' ')
+        ].join(' ').toLowerCase();
+
+        let score = 0;
+        if (rawTerms.length) {
+          let matchedAny = false;
+          expanded.forEach(t => {
+            if (hay.includes(t)) {
+              matchedAny = true;
+              const isRaw = rawTerms.includes(t);
+              if (m.id.toLowerCase().includes(t)) score += isRaw ? 12 : 6;
+              if (m.title.toLowerCase().includes(t)) score += isRaw ? 8 : 4;
+              if (m.aliases.some(a => a.toLowerCase().includes(t))) score += isRaw ? 6 : 3;
+              score += isRaw ? 2 : 1;
+            }
+          });
+          if (!matchedAny) return null;
+        }
+        return { mod: m, score };
+      }).filter(Boolean);
+
+      if (rawTerms.length) {
+        scored.sort((a, b) => b.score - a.score);
+      }
+
+      document.getElementById("moduleCountLabel").textContent = `${scored.length} of ${POLICY_MODULES.length} modules shown`;
+
+      const statusEl = document.getElementById("searchStatus");
+      const statusText = document.getElementById("searchStatusText");
+      if (rawTerms.length || activeFilter !== "all") {
+        statusEl.classList.add("visible");
+        statusText.innerHTML = `Showing <strong>${scored.length}</strong> module${scored.length === 1 ? '' : 's'}${rawTerms.length ? ` matching "<strong>${escapeHtml(searchQuery)}</strong>"` : ''}${activeFilter !== 'all' ? ` in <strong>${escapeHtml(activeFilter.replace('tag:', ''))}</strong>` : ''}.`;
+      } else {
+        statusEl.classList.remove("visible");
+      }
+
+      const emptyEl = document.getElementById("emptyState");
+      if (!scored.length) {
+        container.innerHTML = "";
+        emptyEl.classList.add("visible");
+        return;
+      }
+      emptyEl.classList.remove("visible");
+
+      container.innerHTML = scored.map(({ mod: m }) => {
+        let snippet = "";
+        if (rawTerms.length) {
+          const allText = `${m.requirement} ${m.rules.join(' ')} ${m.workedCase.facts} ${m.traps.join(' ')}`;
+          const firstHit = expanded.find(t => allText.toLowerCase().includes(t));
+          if (firstHit) {
+            const idx = allText.toLowerCase().indexOf(firstHit);
+            const start = Math.max(0, idx - 50);
+            const end = Math.min(allText.length, idx + 120);
+            snippet = (start > 0 ? "…" : "") + allText.slice(start, end) + (end < allText.length ? "…" : "");
+          }
+        }
+        return `
+          <details class="module-card" id="${m.id}" data-id="${m.id}" ${allExpanded ? 'open' : ''}>
+            <summary class="module-summary">
+              <div class="module-head-row">
+                <div class="module-title-group">
+                  <span class="clause-id">${m.id}</span>
+                  <span class="module-title">${highlightText(m.title, expanded)}</span>
+                  <span class="domain-badge">${escapeHtml(m.domain)}</span>
+                </div>
+                <button class="anchor-btn" type="button" data-copy="#${m.id}" title="Copy link"># Copy link</button>
+              </div>
+              <p class="module-oneline">${highlightText(m.summary, expanded)}</p>
+              ${snippet ? `<div class="match-snippet visible">${highlightText(snippet, expanded)}</div>` : ''}
+            </summary>
+            <div class="module-body">
+              <div class="anatomy-grid">
+                <div class="anatomy-block">
+                  <h4>Requirement Summary</h4>
+                  <p>${highlightText(m.requirement, expanded)}</p>
+                </div>
+                <div class="anatomy-block">
+                  <h4>Concrete Scenario</h4>
+                  <p>${highlightText(m.scenario, expanded)}</p>
+                </div>
+                <div class="anatomy-block">
+                  <h4>Rules, Thresholds &amp; Formulas</h4>
+                  <ul>${m.rules.map(r => `<li>${highlightText(r, expanded)}</li>`).join('')}</ul>
+                </div>
+                <div class="anatomy-block">
+                  <h4>Compliance Procedure</h4>
+                  <ol>${m.procedure.map(p => `<li>${highlightText(p, expanded)}</li>`).join('')}</ol>
+                </div>
+                <div class="anatomy-block worked-box">
+                  <h4>Worked Case</h4>
+                  <p><strong>Rule / Formula:</strong> ${highlightText(m.workedCase.rule, expanded)}</p>
+                  <p><strong>Facts / Numbers:</strong> ${highlightText(m.workedCase.facts, expanded)}</p>
+                  <p style="margin-bottom:0"><strong>Required Outcome:</strong> ${highlightText(m.workedCase.outcome, expanded)}</p>
+                </div>
+                <div class="anatomy-block trap-box">
+                  <h4>Exceptions, Traps &amp; Readiness Checks</h4>
+                  <ul>${m.traps.map(t => `<li>${highlightText(t, expanded)}</li>`).join('')}</ul>
+                </div>
+              </div>
+            </div>
+          </details>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.anchor-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const hash = btn.getAttribute('data-copy');
+          const url = location.href.split('#')[0] + hash;
+          if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+          showToast(`Copied ${hash} link`);
+        });
+      });
+    }
+
+    function renderMatrix() {
+      const body = document.getElementById("matrixBody");
+      const rows = MATRIX_ROWS.filter(r => {
+        if (activeFilter === "all" || activeFilter.startsWith("tag:")) return true;
+        return r.domain === activeFilter;
+      });
+      body.innerHTML = rows.map(r => `
+        <tr>
+          <td class="mono"><a href="#${r.id}" style="color:var(--accent);text-decoration:none;font-weight:600">${r.id}</a></td>
+          <td>${escapeHtml(r.topic)}</td>
+          <td>${escapeHtml(r.trigger)}</td>
+          <td>${escapeHtml(r.approver)}</td>
+          <td>${escapeHtml(r.deadline)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderScenarios() {
+      document.getElementById("scenariosContainer").innerHTML = SCENARIOS.map((s, i) => `
+        <details class="scenario-card">
+          <summary>${i + 1}. ${escapeHtml(s.q)}</summary>
+          <div class="scenario-ruling"><strong>Ruling:</strong> ${escapeHtml(s.a)}</div>
+        </details>
+      `).join('');
+    }
+
+    function renderGlossary() {
+      document.getElementById("glossaryBody").innerHTML = GLOSSARY.map(g => `
+        <tr>
+          <td class="mono" style="font-weight:600;color:var(--accent)">${escapeHtml(g.term)}</td>
+          <td>${escapeHtml(g.def)}</td>
+          <td>${escapeHtml(g.scope)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    // Event Wiring
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      renderModules();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      activeFilter = "all";
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "all"));
+      renderModules();
+      renderMatrix();
+    });
+
+    document.getElementById("toggleAllBtn").addEventListener("click", (e) => {
+      allExpanded = !allExpanded;
+      e.target.textContent = allExpanded ? "Collapse all" : "Expand all";
+      document.querySelectorAll(".module-card").forEach(d => d.open = allExpanded);
+    });
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        activeFilter = chip.dataset.filter;
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderModules();
+        renderMatrix();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === "Escape") {
+        if (document.activeElement === searchInput || searchQuery) {
+          searchQuery = "";
+          searchInput.value = "";
+          renderModules();
+          searchInput.blur();
+        }
+      } else if (e.key === "Enter" && document.activeElement === searchInput) {
+        const first = document.querySelector(".module-card");
+        if (first) {
+          first.open = true;
+          first.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+
+    // Init
+    buildJumpIndex();
+    renderModules();
+    renderMatrix();
+    renderScenarios();
+    renderGlossary();
+
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && target.tagName === "DETAILS") target.open = true;
+    }
+  </script>
+</body>
+</html>
